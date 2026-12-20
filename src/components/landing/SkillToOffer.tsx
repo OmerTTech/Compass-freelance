@@ -108,7 +108,7 @@ export function SkillToOffer() {
           <ol className="grid gap-3">
             {[
               { icon: <LinkedInMark className="size-5 text-[12px]" />, t: 'CV, LinkedIn və portfolio', d: 'CV/LinkedIn PDF idxalı və paylaşılan portfolio postları — bacarıqların sübutu buradan gəlir.', to: '/settings?tab=portfolio', cta: 'Profilə keç' },
-              { icon: <GraduationCap className="size-5" />, t: `Akademiya — ${COURSES.length} pulsuz mini-kurs`, d: 'Smart Match çatmayan bacarığı göstərir — kursu bitir, bacarıq profilə düşsün.', to: '/akademiya', cta: 'Kurslara bax' },
+              { icon: <GraduationCap className="size-5" />, t: `Kurslar — ${COURSES.length} mini-kurs`, d: 'Profilinə görə tövsiyə olunan pulsuz və pullu kurslar: video, quiz — bacarıq profilə düşür.', to: '/kurslar', cta: 'Kurslara bax' },
               { icon: <Users className="size-5" />, t: `Kollektivlər — ${collectives.length} qrup`, d: 'Regionlarda eyni işi görənlər birləşir, şirkətlər toplu sifariş verir.', to: '/kollektivler', cta: 'Kollektivlər' },
             ].map((s, i) => (
               <li key={s.t}>

@@ -10,12 +10,10 @@ import { STANDARD_TERMS } from '@/lib/terms'
 import { daysAgo, daysFromNow } from '@/lib/utils'
 import type { DB, Job, PortfolioItem, Review, Service, User } from '@/types'
 
+import { EXTRA_EN, T } from '@/i18n/extra'
+
 /** Demo mətnlərinin ingilis tərcümələri (AZ → EN) */
-export const SEED_EN = new Map<string, string>()
-const T = (az: string, en: string): string => {
-  SEED_EN.set(az, en)
-  return az
-}
+export const SEED_EN = EXTRA_EN
 
 /** Bacarıq çiplərinin tərcüməsi */
 const SKILL_EN: Record<string, string> = {

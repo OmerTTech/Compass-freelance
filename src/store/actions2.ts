@@ -364,7 +364,7 @@ export function joinDmaProgram(userId: ID, code: string) {
   if (!/^DMA-\d{4,}$/i.test(code.trim())) throw new Action2Error('Yönləndirmə kodu "DMA-1234" formatında olmalıdır (demo).')
   commit((db) => {
     setExtras(userIn(db, userId), { dmaParticipant: true })
-    notify(db, { userId, kind: 'system', title: 'DMA rəqəmsal özünüməşğulluq qoluna qoşuldunuz (demo)', body: 'Başlanğıc paketi: pulsuz mini-kurs + İlk gəlir zolağı + mentor.', link: '/akademiya' })
+    notify(db, { userId, kind: 'system', title: 'DMA rəqəmsal özünüməşğulluq qoluna qoşuldunuz (demo)', body: 'Başlanğıc paketi: pulsuz mini-kurs + İlk gəlir zolağı + mentor.', link: '/kurslar' })
   })
 }
 
@@ -394,13 +394,37 @@ export function ensureReferral(userId: ID): string {
   return code
 }
 
-// ─────────────── Akademiya (pulsuz mini-kurslar) ───────────────
+// ─────────────── Kurslar (pulsuz və pullu mini-kurslar) ───────────────
+
+/** Pullu kursda yalnız fraqman (ilk fəsil) açıqdır; tam video, tapşırıq və quiz alışdan sonra */
+function assertAccess(u: User, courseId: string, lessonId?: string) {
+  const course = courseById(courseId)!
+  if (course.price <= 0 || u.extras?.academy?.[courseId]?.purchasedAt) return
+  if (lessonId && lessonId === course.lessons[0]?.id) return
+  throw new Action2Error('Bu hissə kursu aldıqdan sonra açılır.')
+}
+
+/** Demo ödəniş: real pul tutulmur, kart məlumatı soruşulmur */
+export function purchaseCourse(userId: ID, courseId: string) {
+  const course = courseById(courseId)
+  if (!course) throw new Action2Error('Kurs tapılmadı.')
+  commit((db) => {
+    const u = userIn(db, userId)
+    const academy = { ...(u.extras?.academy ?? {}) }
+    const p = academy[courseId] ?? { lessons: [] }
+    if (p.purchasedAt) return
+    academy[courseId] = { ...p, purchasedAt: nowISO() }
+    setExtras(u, { academy })
+    notify(db, { userId, kind: 'system', title: `Kurs açıldı: ${course.title}`, body: `Demo ödəniş: ${course.price} AZN (real pul tutulmadı). Tam video, tapşırıq və quiz açıqdır.`, link: `/kurslar/${course.id}` })
+  })
+}
 
 export function markLesson(userId: ID, courseId: string, lessonId: string, done = true) {
   const course = courseById(courseId)
   if (!course) throw new Action2Error('Kurs tapılmadı.')
   commit((db) => {
     const u = userIn(db, userId)
+    assertAccess(u, courseId, lessonId)
     const academy = { ...(u.extras?.academy ?? {}) }
     const p = academy[courseId] ?? { lessons: [] }
     const lessons = done ? [...new Set([...p.lessons, lessonId])] : p.lessons.filter((x) => x !== lessonId)
@@ -414,6 +438,7 @@ export function markLesson(userId: ID, courseId: string, lessonId: string, done 
 export function submitQuiz(userId: ID, courseId: string, answers: number[]): { correct: number; total: number; passed: boolean } {
   const course = courseById(courseId)
   if (!course) throw new Action2Error('Kurs tapılmadı.')
+  assertAccess(userIn(getDB(), userId), courseId)
   const correct = course.quiz.reduce((a, q, i) => a + (answers[i] === q.answer ? 1 : 0), 0)
   const passed = correct === course.quiz.length
   if (passed) {
@@ -434,7 +459,7 @@ function finishCourseIfDone(db: DB, u: User, courseId: string) {
   if (!p || p.completedAt || !p.quizPassed || !course.lessons.every((l) => p.lessons.includes(l.id))) return
   const academy = { ...(u.extras?.academy ?? {}), [courseId]: { ...p, completedAt: nowISO() } }
   setExtras(u, { academy })
-  const cert = `Compass Akademiya: ${course.title} (platforma kursu)`
+  const cert = `Compass Kurslar: ${course.title} (platforma kursu)`
   if (!u.certificates.includes(cert)) u.certificates = [...u.certificates, cert]
   const skill = course.skillId ? skillName(course.skillId) : undefined
   if (skill && !u.skills.some((s) => s.toLowerCase() === skill.toLowerCase())) u.skills = [...u.skills, skill].slice(0, 15)

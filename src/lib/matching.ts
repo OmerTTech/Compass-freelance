@@ -71,7 +71,7 @@ export function matchVacancy(db: DB, user: User, v: Vacancy): MatchResult {
   for (const m of missing) {
     const def = skillById(m)
     const course = courseForSkill(m)
-    gaps.push({ label: `${skillName(m)} çatmır`, action: course ? `Pulsuz kurs: ${course.title}` : def?.course ?? 'Qısa onlayn dərs keçin', gain: pct(55 / Math.max(1, req.length)), link: course ? `/akademiya/${course.id}` : '/akademiya' })
+    gaps.push({ label: `${skillName(m)} çatmır`, action: course ? `Kurs: ${course.title}` : def?.course ?? 'Qısa onlayn dərs keçin', gain: pct(55 / Math.max(1, req.length)), link: course ? `/kurslar/${course.id}` : '/kurslar' })
   }
   // 2. Arzuolunan — 10
   const niceScore = v.niceToHave.length ? (nice.length / v.niceToHave.length) * 10 : 10
@@ -131,7 +131,7 @@ export function matchJob(db: DB, user: User, job: Job): MatchResult {
     reasons.push('Eyni sahədə bacarığın var')
   } else if (jobSkills[0]) {
     const course = courseForSkill(jobSkills[0].id)
-    gaps.push({ label: `${jobSkills[0].name} bacarığı`, action: course ? `Pulsuz kurs: ${course.title}` : jobSkills[0].course, gain: 30, link: course ? `/akademiya/${course.id}` : '/akademiya' })
+    gaps.push({ label: `${jobSkills[0].name} bacarığı`, action: course ? `Kurs: ${course.title}` : jobSkills[0].course, gain: 30, link: course ? `/kurslar/${course.id}` : '/kurslar' })
   }
   const proof = proofInCategory(db, user, job.categoryId)
   if (proof.orders || proof.portfolio) {

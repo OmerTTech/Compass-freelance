@@ -503,7 +503,7 @@ export function matchWork(db: DB, user: User, focusText = '', limit = 15): WorkM
         .filter((r) => r.id.startsWith('sk:'))
         .map((r) => {
           const course = courseForSkill(r.id.slice(3))
-          return { label: r.label, link: course ? `/akademiya/${course.id}` : '/akademiya', course: course?.title }
+          return { label: r.label, link: course ? `/kurslar/${course.id}` : '/kurslar', course: course?.title }
         })
       return { job, match, score, gaps, overlap }
     })

@@ -38,8 +38,9 @@ const VacancyDetail = lazy(() => import('@/pages/VacancyDetail'))
 const Applications = lazy(() => import('@/pages/Applications'))
 const CvBuilder = lazy(() => import('@/pages/CvBuilder'))
 const CvPassport = lazy(() => import('@/pages/CvPassport'))
-const Akademiya = lazy(() => import('@/pages/Akademiya'))
-const AkademiyaCourse = lazy(() => import('@/pages/Akademiya').then((m) => ({ default: m.AkademiyaCourse })))
+const Kurslar = lazy(() => import('@/pages/Kurslar'))
+const KursDetail = lazy(() => import('@/pages/Kurslar').then((m) => ({ default: m.KursDetail })))
+const AkademiyaRedirect = lazy(() => import('@/pages/Kurslar').then((m) => ({ default: m.AkademiyaRedirect })))
 const Kollektivler = lazy(() => import('@/pages/Kollektivler'))
 
 function ScrollToTop() {
@@ -118,8 +119,10 @@ export function App() {
             <Route path="/applications" element={<RequireAuth><Applications /></RequireAuth>} />
             <Route path="/cv" element={<RequireAuth><CvBuilder /></RequireAuth>} />
             <Route path="/cv/:id" element={<CvPassport />} />
-            <Route path="/akademiya" element={<Akademiya />} />
-            <Route path="/akademiya/:id" element={<AkademiyaCourse />} />
+            <Route path="/kurslar" element={<Kurslar />} />
+            <Route path="/kurslar/:id" element={<KursDetail />} />
+            <Route path="/akademiya" element={<AkademiyaRedirect />} />
+            <Route path="/akademiya/:id" element={<AkademiyaRedirect />} />
             <Route path="/kollektivler" element={<Kollektivler />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

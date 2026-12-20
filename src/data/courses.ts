@@ -1,5 +1,5 @@
 /**
- * Compass Akademiya — pulsuz mini-kurslar. Məqsəd: öyrən → dərhal təklif et.
+ * Compass Kurslar — pulsuz və pullu mini-kurslar (1 video + tapşırıq + quiz). Məqsəd: öyrən → dərhal təklif et.
  * Hər kurs bir bacarığa (lib/skills.ts) bağlıdır; tamamlananda istifadəçi həmin sahədə xidmət yaradır.
  * Mətnlər platformanın öz qısa dərsləridir (rəsmi sertifikat deyil).
  */
@@ -22,17 +22,29 @@ export interface Course {
   skillId?: string
   subcategoryId: string
   title: string
-  group: 'Başlanğıc' | 'Ofis' | 'Dizayn' | 'Dil və təhsil' | 'Region və əl işi' | 'AI məlumat işləri'
+  group: 'Başlanğıc' | 'Ofis' | 'Texnologiya' | 'Dizayn' | 'Marketinq' | 'Dil və təhsil' | 'Region və əl işi' | 'AI məlumat işləri'
   minutes: number
+  /** Kursun dili */
+  lang: 'az' | 'en'
+  /** AZN; 0 — pulsuz */
+  price: number
+  level: 'Başlanğıc' | 'Orta səviyyə'
+  /** Uydurma müəllim (demo) */
+  instructor: string
+  /** Demo reytinq və tələbə sayı */
+  rating: number
+  students: number
   outcome: string
   lessons: CourseLesson[]
   task: { title: string; steps: string[] }
   quiz: CourseQuiz[]
 }
 
+import { MORE_COURSES } from './coursesMore'
+
 const L = (id: string, title: string, minutes: number, points: string[]): CourseLesson => ({ id, title, minutes, points })
 
-export const COURSES: Course[] = [
+const BASE_COURSES: Array<Omit<Course, 'lang' | 'price' | 'level' | 'instructor' | 'rating' | 'students'>> = [
   {
     id: 'first-order',
     subcategoryId: 'presentation-design',
@@ -292,8 +304,20 @@ export const COURSES: Course[] = [
   },
 ]
 
-export const COURSE_GROUPS: Course['group'][] = ['Başlanğıc', 'Ofis', 'Dizayn', 'Dil və təhsil', 'Region və əl işi', 'AI məlumat işləri']
+/** Mövcud pulsuz kursların kataloq məlumatı (demo reytinq və tələbə sayı) */
+const BASE_META: Record<string, [number, number]> = {
+  'first-order': [4.9, 5200], 'excel-basics': [4.8, 3900], slides: [4.8, 3100], 'canva-brand': [4.7, 2800], 'smm-plan': [4.6, 2400],
+  'online-lessons': [4.7, 1700], 'handmade-online': [4.8, 1300], 'home-kitchen': [4.7, 1150], transcription: [4.6, 1900], 'data-labeling': [4.5, 1600], 'customer-support': [4.6, 2050],
+}
+
+export const COURSES: Course[] = [
+  ...BASE_COURSES.map((c) => ({ ...c, lang: 'az' as const, price: 0, level: 'Başlanğıc' as const, instructor: 'Compass Kurslar', rating: BASE_META[c.id]?.[0] ?? 4.7, students: BASE_META[c.id]?.[1] ?? 1000 })),
+  ...MORE_COURSES,
+]
+
+export const COURSE_GROUPS: Course['group'][] = ['Başlanğıc', 'Ofis', 'Texnologiya', 'Dizayn', 'Marketinq', 'Dil və təhsil', 'Region və əl işi', 'AI məlumat işləri']
+export const isPaid = (c: Course) => c.price > 0
 
 export const courseById = (id: string) => COURSES.find((c) => c.id === id)
 /** Bacarıq üçün kurs (Boşluq bağlayıcı və köməkçi üçün) */
-export const courseForSkill = (skillId: string) => COURSES.find((c) => c.skillId === skillId || (skillId === 'english-lessons' && c.id === 'online-lessons') || (skillId === 'english' && c.id === 'online-lessons') || (skillId === 'russian' && c.id === 'online-lessons'))
+export const courseForSkill = (skillId: string) => [...COURSES].sort((a, b) => a.price - b.price).find((c) => c.skillId === skillId || (skillId === 'english-lessons' && c.id === 'online-lessons') || (skillId === 'english' && c.id === 'online-lessons') || (skillId === 'russian' && c.id === 'online-lessons'))

@@ -3,7 +3,7 @@
  * React komponentlərinə toxunmur — mətn qovşaqlarını və bəzi atributları (placeholder, title, aria-label, alt)
  * lüğətə görə dəyişir. React mətni yeniləyəndə MutationObserver onu yenidən tərcümə edir.
  */
-import { SEED_EN } from '@/data/seedMore'
+import { EXTRA_EN } from './extra'
 import { EN, EN_TEMPLATES } from './en'
 
 const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'] as const
@@ -15,7 +15,7 @@ const norm = (s: string) => s.replace(/\s+/g, ' ').trim()
 const exact = new Map<string, string>()
 for (const [k, v] of Object.entries(EN)) exact.set(norm(k), v)
 // Demo məlumatının (seedMore) öz tərcümələri — demo yaradılanda doldurulur, ona görə tələb olunanda yoxlanılır
-const ex = (k: string): string | undefined => exact.get(k) ?? SEED_EN.get(k)
+const ex = (k: string): string | undefined => exact.get(k) ?? EXTRA_EN.get(k)
 
 const templates = EN_TEMPLATES.map(([parts, out]) => {
   // Boşluqları sıxışdır, amma hissələr arasındakı boşluqları saxla (yalnız ən baş və ən sondakı kəsilir)

@@ -601,9 +601,11 @@ export interface CollectiveRequest {
   respondedAt?: ISODate
 }
 
-/** Akademiya irəliləyişi: tamamlanmış dərslər və test */
+/** Kurs irəliləyişi: baxılmış video fəsilləri, test və (pullu kursda) alış */
 export interface CourseProgress {
   lessons: string[]
+  /** Pullu kurs alınıb (demo ödəniş — real pul tutulmur) */
+  purchasedAt?: ISODate
   quizPassed?: boolean
   completedAt?: ISODate
 }

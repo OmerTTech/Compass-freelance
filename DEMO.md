@@ -54,7 +54,7 @@ Hər kəs öz hesabını aça bilər: **Qeydiyyatdan keç** → ad, e-poçt, par
 |---|---|---|
 | 1 | Ana səhifə → **Sürətli axtarış** → məs. "Rus dilini bilirəm, Gəncədə yaşayıram" | Qiymət aralığı, hazır xidmət nümunələri və uyğun işlər dərhal görünür. Bacarıqlar profilə CV / LinkedIn idxalı və portfolio postları ilə düşür (Profil → CV / Portfolio). |
 | 2 | **Kollektivlər** → Şəki Toxuculuq Kollektivi → **Toplu sifariş sorğusu** | Şirkət toplu sifarişi birbaşa regional qrupa göndərir (demo cavabı simulyasiya etmək olar) |
-| 3 | **Akademiya** → istənilən kurs → dərsləri işarələ → test | Kurs bitəndə bacarıq profilə düşür, "Xidmət yarat" düyməsi açılır |
+| 3 | **Kurslar** → "Sənin profilinə görə tövsiyə olunan kurslar" → pullu kurs → fraqmana bax → "Kursu al" (demo ödəniş) → video + quiz | Kurs bitəndə bacarıq profilə düşür, "Xidmət yarat" düyməsi açılır |
 | 4 | **Xidmət yarat** → "Kimlər üçün?" (tələbə / şirkət) + "Hər paket üçün ayrıca şərt" → Premium-da **Limitsiz** | Xidmət səhifəsində auditoriyaya görə qiymət, ödənişdə paketə görə şərt |
 | 5 | **Ayarlar → CV və LinkedIn** → "Nümunə LinkedIn profili ilə sına" (və ya öz LinkedIn PDF-iniz) | Təcrübə, təhsil, bacarıq və dillər çıxarılır, siz seçib profilə əlavə edirsiniz |
 | 6 | Sağ altda **Köməkçi** → freelancer kimi "Excel bilirəm" yazın | Köməkçi freelancerə freelancer cavabı verir, rolunuzu dəyişmir |
@@ -65,4 +65,4 @@ Hər kəs öz hesabını aça bilər: **Qeydiyyatdan keç** → ad, e-poçt, par
 2. Nəticədə 2 xidmət seç → **Qeydiyyatdan keç və saxla** (yeni hesab) → xidmətlər panelə düşür.
 3. **Kollektivlər** → **Kollektiv yarat**: "Şəki Hədiyyə Qrupu", təklif: "Əl toxuması şərf", 28 AZN, minimum 20; üzvlər: `freelancer@example.com` (demo freelancer).
 4. **Demo müştəriyə keç** → **Kollektivlər** → həmin kollektivə 40 ədədlik sorğu → **Demo freelancerə keç** → "Kollektivimə gələn" → **Qəbul et**.
-5. **Vakansiyalar** → istənilən vakansiya → "Boşluq bağlayıcı" → pulsuz kurs → Akademiya.
+5. **Vakansiyalar** → istənilən vakansiya → "Boşluq bağlayıcı" → kurs təklifi → Kurslar.

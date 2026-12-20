@@ -63,3 +63,6 @@ export function setLang(next: Lang) {
   window.location.replace(`${url.origin}${url.pathname}${url.search}${hash}`)
   window.location.reload()
 }
+
+/** Yeni yazılan interfeys mətnləri üçün: seçilmiş dildə birbaşa göstərir */
+export const tr = (az: string, en: string): string => (current === 'en' ? en : az)

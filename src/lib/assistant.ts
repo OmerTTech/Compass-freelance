@@ -157,8 +157,8 @@ function freelancerReply(t: string, raw: string, ctx: AssistantContext): Assista
   }
   if (has(t, ['kurs', 'oyren', 'telim', 'inkisaf', 'akademiya', 'ders almaq', 'course', 'learn', 'training', 'academy'])) {
     return {
-      text: 'Compass Akademiyada pulsuz mini-dərslər var: Canva, Excel, təqdimat, tərcümə, transkripsiya, müştəri ilə ünsiyyət. Hər dərsdən sonra kiçik tapşırıq — onu portfolioya əlavə edə bilərsiniz.',
-      actions: [{ label: 'Akademiya', to: '/akademiya' }],
+      text: 'Kurslar bölməsində profilinizə görə tövsiyə olunan pulsuz və pullu mini-kurslar var (AZ və EN): 1 video, tapşırıq və quiz. Keçəndə bacarıq profilinizə əlavə olunur.',
+      actions: [{ label: 'Kurslar', to: '/kurslar' }],
     }
   }
   if (has(t, ['kollektiv', 'qrup', 'komanda', 'birlikde', 'collective', 'team', 'group'])) {

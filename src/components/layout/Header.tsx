@@ -40,7 +40,7 @@ const NAV = [
 const NEW_NAV = [
   { to: '/smart', label: 'Smart Match', desc: 'CV, LinkedIn və portfolioya görə ən uyğun insan və iş' },
   { to: '/kollektivler', label: 'Kollektivlər', desc: 'Regional qruplar, şirkətlər üçün toplu sifariş' },
-  { to: '/akademiya', label: 'Akademiya', desc: 'Pulsuz mini-kurslar: öyrən və təklif et' },
+  { to: '/kurslar', label: 'Kurslar', desc: 'Profilinə görə tövsiyə olunan pulsuz və pullu mini-kurslar' },
   { to: '/vacancies', label: 'Vakansiyalar', desc: 'Uyğunluq faizi və müraciət izləmə' },
 ]
 

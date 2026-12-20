@@ -174,7 +174,7 @@ export default function SmartMatch() {
             <p className="mx-auto mt-4 max-w-2xl text-[16px] text-ink-soft">
               {mode === 'talent'
                 ? 'Compass hər freelancerin CV-sini, LinkedIn idxalını, portfolio postlarını, rəylərini və iş təcrübəsini yoxlayır. Pul, reklam və ya sifariş sayı ilə yox — bacarıq və keyfiyyətlə sıralayır.'
-                : 'CV, LinkedIn və portfolio postlarından yığılan bacarıqlarına görə açıq işlər uyğunluq faizi ilə sıralanır. Çatmayan bacarıq üçün pulsuz kurs göstərilir.'}
+                : 'CV, LinkedIn və portfolio postlarından yığılan bacarıqlarına görə açıq işlər uyğunluq faizi ilə sıralanır. Çatmayan bacarıq üçün kurs təklif olunur.'}
             </p>
           </div>
 
@@ -676,7 +676,7 @@ function WorkResults({ works, user, worker, focus, onDemo }: { works: WorkMatch[
                     <div className="mt-3 flex flex-wrap gap-2">
                       {w.gaps.slice(0, 2).map((g) => (
                         <Link key={g.label} to={g.link} className="inline-flex items-center gap-1.5 rounded-xl bg-warn-soft px-3 py-1.5 text-xs font-medium text-ink hover:underline">
-                          <GraduationCap className="size-4 text-warn" aria-hidden /> {g.label} çatmır — {g.course ? `pulsuz kurs: ${g.course}` : 'Akademiyaya bax'}
+                          <GraduationCap className="size-4 text-warn" aria-hidden /> {g.label} çatmır — {g.course ? `kurs: ${g.course}` : 'Kurslara bax'}
                         </Link>
                       ))}
                     </div>

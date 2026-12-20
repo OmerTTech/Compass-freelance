@@ -59,7 +59,7 @@ export function Footer() {
             <li><Link to="/smart" className="hover:text-ink">Smart Match</Link></li>
             <li><Link to="/start" className="hover:text-ink">Bacarığından xidmət yarat</Link></li>
             <li><Link to="/kollektivler" className="hover:text-ink">Kollektivlər</Link></li>
-            <li><Link to="/akademiya" className="hover:text-ink">Akademiya</Link></li>
+            <li><Link to="/kurslar" className="hover:text-ink">Kurslar</Link></li>
             <li><Link to="/vacancies" className="hover:text-ink">Vakansiyalar</Link></li>
           </ul>
         </div>
