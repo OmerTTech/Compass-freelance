@@ -105,7 +105,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-white/70 backdrop-blur-xl">
+    <header className={cn('sticky top-0 border-b border-line/80 bg-white/70 backdrop-blur-xl', menuOpen || notifOpen || newOpen ? 'z-[60]' : 'z-40')}>
       <div className="page flex h-16 items-center gap-3">
         <Link to="/" className="mr-1 shrink-0 rounded-lg xl:mr-2" aria-label="Compass — ana səhifə">
           <Logo />
@@ -146,7 +146,7 @@ export function Header() {
               <ChevronDown className={cn('hidden size-4 transition 2xl:block', newOpen && 'rotate-180')} />
             </button>
             {newOpen && (
-              <div role="menu" className="absolute right-0 top-12 z-50 w-80 2xl:left-0 2xl:right-auto animate-slide-up overflow-hidden rounded-2xl border border-line bg-white p-1.5 shadow-pop">
+              <div role="menu" className="scrollbar-thin absolute right-0 top-12 z-50 max-h-[calc(100dvh-4.5rem)] w-80 2xl:left-0 2xl:right-auto animate-slide-up overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-1.5 shadow-pop">
                 {NEW_NAV.map((n) => (
                   <Link key={n.to} to={n.to} role="menuitem" onClick={() => setNewOpen(false)} className="block rounded-xl px-3 py-2.5 transition hover:bg-canvas">
                     <span className="block text-sm font-semibold text-ink">{n.label}</span>
@@ -235,7 +235,7 @@ export function Header() {
                   <ChevronDown className="hidden size-4 text-muted sm:block" />
                 </button>
                 {menuOpen && (
-                  <div role="menu" className="absolute right-0 top-12 z-50 w-72 animate-slide-up overflow-hidden rounded-2xl border border-line bg-white p-1.5 shadow-pop">
+                  <div role="menu" className="scrollbar-thin absolute right-0 top-12 z-50 max-h-[calc(100dvh-4.5rem)] w-[21rem] animate-slide-up overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-1.5 shadow-pop">
                     <div className="flex items-center gap-3 px-3 py-2.5">
                       <Avatar user={user} size={40} />
                       <div className="min-w-0">
@@ -276,11 +276,13 @@ export function Header() {
                     </MenuLink>
                     <div className="my-1.5 border-t border-line" />
                     <p className="px-3 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-wider text-muted">Yeni bölmələr</p>
-                    {NEW_NAV.map((n) => (
-                      <MenuLink key={n.to} to={n.to} icon={<Sparkles className="size-4" />}>
-                        {n.label}
-                      </MenuLink>
-                    ))}
+                    <div className="grid grid-cols-2 gap-0.5">
+                      {NEW_NAV.map((n) => (
+                        <MenuLink key={n.to} to={n.to} icon={<Sparkles className="size-4 shrink-0" />}>
+                          {n.label}
+                        </MenuLink>
+                      ))}
+                    </div>
                     <div className="my-1.5 border-t border-line" />
                     <div className="flex items-center justify-between px-3 py-1.5">
                       <span className="text-sm text-ink-soft">Dil</span>
@@ -288,12 +290,14 @@ export function Header() {
                     </div>
                     <div className="my-1.5 border-t border-line" />
                     <p className="px-3 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-wider text-muted">Demo hesablar</p>
-                    <button type="button" role="menuitem" onClick={() => demoSwitch('client')} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink-soft hover:bg-canvas">
-                      <RefreshCw className="size-4" /> Demo müştəriyə keç
-                    </button>
-                    <button type="button" role="menuitem" onClick={() => demoSwitch('freelancer')} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink-soft hover:bg-canvas">
-                      <RefreshCw className="size-4" /> Demo freelancerə keç
-                    </button>
+                    <div className="grid grid-cols-2 gap-0.5">
+                      <button type="button" role="menuitem" title="Demo müştəriyə keç" onClick={() => demoSwitch('client')} className="flex w-full items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-2 text-left text-sm text-ink-soft hover:bg-canvas">
+                        <RefreshCw className="size-4 shrink-0" /> Demo müştəri
+                      </button>
+                      <button type="button" role="menuitem" title="Demo freelancerə keç" onClick={() => demoSwitch('freelancer')} className="flex w-full items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-2 text-left text-sm text-ink-soft hover:bg-canvas">
+                        <RefreshCw className="size-4 shrink-0" /> Demo freelancer
+                      </button>
+                    </div>
                     <div className="my-1.5 border-t border-line" />
                     <button
                       type="button"
