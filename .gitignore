@@ -1,0 +1,19 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Yerli fayllar (GitHub-a getməsin)
+Compass.zip
+Chatgptlog.txt
+Claude outputs/
+.tmp_slides/
+.freebuff/
+.cloud-attachments/
+compass/
+
+# Təqdimat və daxili qeydlər (repoda yox, yalnız lokalda)
+sunum/
+TODO.md
+QURASDIRMA.md
+SERTIFIKAT.jpg
